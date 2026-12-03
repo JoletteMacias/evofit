@@ -1,0 +1,23 @@
+<ion-header translucent>
+  <ion-toolbar color="dark">
+    <ion-title>
+      Grupos Musculares 💪
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="fondo-negro">
+  <p class="texto-descriptivo">
+    Selecciona un grupo muscular de acuerdo a lo que quieres trabajar y completa tu rutina de entrenamiento.
+    Cada grupo te llevará a una rutina enfocada para esa zona.
+  </p>
+
+  <div class="grid-musculos">
+    <div class="musculo-card" *ngFor="let grupo of gruposMusculares">
+      <div class="musculo-icono" (click)="irAEjercicios(grupo.nombre)">
+        <img [src]="grupo.imagen" alt="{{ grupo.nombre }}">
+      </div>
+      <div class="nombre-musculo">{{ grupo.nombre }}</div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,90 @@
+<!-- Ejercicio tipo repeticiones -->
+ <ng-container *ngIf="ejercicioActual">
+<div class="card-ejercicio" *ngIf="ejercicioActual?.tipo === 'repeticiones'">
+  <ion-icon name="arrow-back-outline" class="flecha-regresar" (click)="volver()" style="position: absolute; left: 35px; font-size: 30px; cursor: pointer;top: 3.6%;"></ion-icon>
+  <h2 class="titulo-ejercicio"><strong>{{ ejercicioActual.nombre }}</strong></h2>
+  <div class="barra-progreso-container">
+    <div  *ngIf="total > 0" class="barra-progreso">
+      <div class="progreso-actual" [style.width.%]="progresoPorcentaje"></div>
+    </div>
+    <p class="progreso">{{ actual }} de {{ total }} ejercicios completados</p>
+  </div>
+  <img [src]="ejercicioActual.imagen" class="imagen-ejercicio" />
+  <div class="series-reps">
+    <div><strong>Series</strong><p>{{ ejercicioActual.series }}</p></div>
+    <span class="x">X</span>
+    <div><strong>Repeticiones</strong><p>{{ ejercicioActual.repeticiones }}</p></div>
+  </div>
+  <div class="recomendacion"><strong>Recomendación:</strong><p>{{ ejercicioActual.recomendacion }}</p></div>
+  <ion-button class="boton-hecho" style="--border-radius: 30px;" (click)="marcarComoHecho()">Hecho</ion-button>
+</div>
+
+<!-- Ejercicio tipo tiempo -->
+<div class="card-ejercicio" *ngIf="ejercicioActual?.tipo === 'tiempo'">
+  <ion-icon name="arrow-back-outline" class="flecha-regresar" (click)="volver()" style="position: absolute; left: 35px; font-size: 30px; cursor: pointer;top: 3.6%;"></ion-icon>
+  <h2 class="titulo-ejercicio"><strong>{{ ejercicioActual.nombre }}</strong></h2>
+  <div *ngIf="total > 0" class="barra-progreso-container">
+    <div class="barra-progreso">
+      <div class="progreso-actual" [style.width.%]="progresoPorcentaje"></div>
+    </div>
+    <p class="progreso">{{ actual }} de {{ total }} ejercicios completados</p>
+  </div>
+  <img [src]="ejercicioActual.imagen" class="imagen-ejercicio" />
+  <div class="barra-tiempo" [class.pausado]="pausado">
+    <div class="tiempo-actual" [style.width.%]="(tiempoRestante / tiempoTotal) * 100"></div>
+    <div class="contenido-barra">
+      <span class="segundos">{{ tiempoRestante }} s</span>
+      <ion-icon name="pause" class="icono-pausa" [class.activo]="pausado" (click)="pausarCronometro()"></ion-icon>
+    </div>
+  </div>
+  <div class="recomendacion"><strong>Recomendación:</strong><p>{{ ejercicioActual.recomendacion }}</p></div>
+  <ion-button class="boton-hecho" style="--border-radius: 30px;" (click)="marcarComoHecho()">Hecho</ion-button>
+</div>
+</ng-container>
+
+<!-- Emergente final -->
+<div *ngIf="mostrarVentanaFinal" class="ventana-final">
+  <div class="ventana-contenido">
+    <div class="serpentinas">
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+      <div class="cinta"></div>
+    </div>
+    <div class="icono-container">
+      <img src="assets/imgs/medalla.png" alt="Medalla" class="icono-medalla" />
+    </div>
+    <h2 class="titulo">¡Entrenamiento Completado! 🏋‍♀</h2>
+    <p class="mensaje">
+      ¡Lo lograste! Tu esfuerzo rinde frutos. Sigue así, campeón/a. 💪🔥
+    </p>
+    <button class="boton-accion" (click)="cerrarVentanaFinal()">Hecho</button>
+  </div>
+  </div>
+
+<!--Pantalla de descanso -->
+ <div *ngIf="mostrarPantallaReposo" class="pantalla-reposo">
+  <div class="contenido-reposo">
+    <h2 class="titulo-descanso">Prepárate para el siguiente ejercicio</h2>
+    <h3 class="nombre-ejercicio">{{ siguienteEjercicio?.nombre }}</h3>
+
+    <img [src]="siguienteEjercicio?.imagen" class="imagen-ejercicio chica" />
+
+    <div class="pantalla-descanso">
+      <p class="descanso-tiempo">{{ tiempoDescansoRestante }}s</p>
+    </div>
+
+    <div class="botones-reposo">
+      <ion-button shape="round" fill="outline" (click)="pausarCronometro()" color="light">
+        {{ pausado ? 'Reanudar' : 'Pausar' }}
+      </ion-button>
+      <ion-button shape="round" fill="outline" (click)="continuarConSiguiente()" color="light">
+        Saltar descanso
+      </ion-button>
+    </div>
+  </div>
+</div>

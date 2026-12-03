@@ -1,0 +1,47 @@
+<ion-content [fullscreen]="true" class="ion-padding login-content">
+
+  <div class="login-container">
+    <img src="assets/icon/logo.png" alt="EvoFit" class="logo" />
+
+    <h2 class="titulo">{{ modoRegistro ? 'Crea tu cuenta' : 'Inicia sesión' }}</h2>
+
+    <form (ngSubmit)="enviar()" class="formulario">
+      <ion-item lines="none" class="input-item" *ngIf="modoRegistro">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input type="text" placeholder="Nombre" [(ngModel)]="nombre" name="nombre" autocomplete="name"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-input type="email" placeholder="Correo electrónico" [(ngModel)]="email" name="email" autocomplete="email"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item">
+        <ion-icon name="lock-closed" slot="start"></ion-icon>
+        <ion-input type="password" placeholder="Contraseña" [(ngModel)]="password" name="password"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="input-item" *ngIf="modoRegistro">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input type="password" placeholder="Confirmar contraseña" [(ngModel)]="confirmarPassword" name="confirmarPassword"></ion-input>
+      </ion-item>
+
+      <div class="forgot-password" *ngIf="!modoRegistro">
+        <a [routerLink]="['/forgot-password']">¿Olvidaste tu contraseña?</a>
+      </div>
+
+      <p class="mensaje-error" *ngIf="mensajeError">{{ mensajeError }}</p>
+
+      <ion-button expand="block" color="danger" class="login-button" type="submit" [disabled]="isLoading">
+        <ion-spinner name="crescent" *ngIf="isLoading"></ion-spinner>
+        <span *ngIf="!isLoading">{{ modoRegistro ? 'Registrarme' : 'Entrar' }}</span>
+      </ion-button>
+    </form>
+
+    <p class="cambiar-modo">
+      {{ modoRegistro ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?' }}
+      <a (click)="cambiarModo()">{{ modoRegistro ? 'Inicia sesión' : 'Regístrate' }}</a>
+    </p>
+  </div>
+
+</ion-content>

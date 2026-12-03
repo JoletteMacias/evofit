@@ -1,0 +1,416 @@
+.titulo-ejercicio{
+    width: 100%;
+    font-size: 25px;
+}
+
+.progreso {
+  font-size: 20px;
+  
+
+}
+.header-con-flecha {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio entre flecha y texto */
+}
+
+.flecha-regresar {
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.barra-progreso-container {
+  text-align: center;
+  margin-bottom: 1rem;
+  width: 90%;
+  margin: 10px;
+}
+
+.barra-progreso {
+  background-color: #ccc;
+  height: 10px;
+  border-radius: 10px;
+  width: 100%;
+  position: relative;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+}
+
+.progreso-actual {
+  background-color: red;
+  height: 100%;
+  width: 0%;
+  border-radius: 10px;
+   transition: width 0.3s ease-in-out;
+}
+
+.x{
+   margin-top: 30px;
+}
+
+.card-ejercicio {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* para distribuir mejor el contenido */
+  align-items: center;
+  text-align: center;
+}
+
+.imagen-ejercicio {
+  width: 60%;
+  height: auto;
+  margin: 0.1rem ; /* arriba, derecha, abajo, izquierda */
+}
+
+.series-reps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  font-size: 23px;
+  margin: 0.6rem 1.5rem 0.5rem 1.5rem; /* reduce margen abajo */
+}
+
+.recomendacion {
+  background-color: #333;
+  padding: 1.3rem;
+  border-radius: 10px;
+  font-size: 17px;
+  margin: -0.5rem 0 1rem 0; /* solo margen abajo */
+  width: 90%;
+}
+
+.recomendacion strong {
+  display: block;
+  color: #fff;
+  font-size: 20px;
+}
+
+::ng-deep .boton-hecho {
+  --background: #ac0000;     /* fondo rojo */
+  --color: #fff;             /* texto blanco */
+  font-weight: bold;
+  padding: 0px;
+  text-transform: none;  
+  font-size: 20px;    /* evita que se ponga en mayúsculas */
+  width: 90%;
+  height: 6cqh;
+  margin-top: -0.2rem;
+  
+}
+
+.barra-tiempo {
+  background-color: white;
+  height: 50px; /* altura mayor para contener texto y botón */
+  border-radius: 30px;
+  margin: 20px 0 15px 0; /* margen arriba y abajo */
+  overflow: hidden;
+  position: relative;
+  width: 90%;
+  top: 28px;
+  margin-bottom: 60px
+}
+
+.tiempo-actual {
+  background-color: #999;
+  height: 100%;
+  width: 100%;
+  transition: width 1s linear;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.contenido-barra {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+    padding: 0 10px 0 5px;
+  color: white;
+  font-size: 18px;
+}
+
+.segundos {
+  margin: 0 auto;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: black;
+  font-weight: bold;
+}
+
+.icono-pausa {
+  font-size: 24px;
+  color: black;
+  border: 2px solid black;    /* borde del círculo */
+  border-radius: 50%;         /* lo hace redondo */
+  padding: 6px;               /* espacio interno */
+  background-color: white;    /* opcional: fondo blanco */
+}
+
+.icono-pausa.activo {
+  background-color: #ccc;
+  transform: scale(0.95);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+.barra-tiempo.pausado {
+  animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.ventana-final {
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: linear-gradient(135deg, #00000088, #000000cc);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  position: relative;
+  overflow: hidden; 
+}
+
+.ventana-contenido {
+  background-color: #ffffff;
+  padding: 32px 24px;
+  border-radius: 24px;
+  width: 90%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+  animation: entrada 0.4s ease-out;
+  position: relative;
+  padding-top: 60px;
+  border: 4px solid #facc15; /* Amarillo tipo medalla */
+}
+
+.icono-container {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 18px auto;
+  background-color: #ffeaa7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.icono-medalla {
+  width: 60px;
+  height: auto;
+}
+
+.titulo {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3436;
+  margin-bottom: 12px;
+}
+
+.mensaje {
+  font-size: 16px;
+  color: #555;
+  margin: 0 12px 24px 12px;
+  line-height: 1.5;
+}
+
+.boton-accion {
+  background: linear-gradient(135deg, #ff4d4f, #e84118);
+  color: white;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 12px 28px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.boton-accion:hover {
+  background: linear-gradient(135deg, #e84118, #c23616);
+}
+
+@keyframes entrada {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* Contenedor de serpentinas */
+.serpentinas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  overflow: visible;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes caerCinta {
+  0% {
+    transform: translateY(0) rotate(0deg) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(400px) rotate(720deg) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.cinta {
+  position: absolute;
+  top: -20px;
+  width: 4px;
+  height: 40px;
+  background-color: red;
+  border-radius: 4px;
+  animation: caerCinta 2s ease-out infinite;
+  opacity: 1;
+}
+
+/* Variaciones por cinta */
+.cinta:nth-child(1) {
+  left: 10%;
+  background-color: #ff7675;
+  animation-delay: 0s;
+  animation-duration: 2.2s;
+}
+
+.cinta:nth-child(2) {
+  left: 20%;
+  background-color: #74b9ff;
+  animation-delay: 0.3s;
+  animation-duration: 1.8s;
+}
+
+.cinta:nth-child(3) {
+  left: 30%;
+  background-color: #55efc4;
+  animation-delay: 0.5s;
+  animation-duration: 2.4s;
+}
+
+.cinta:nth-child(4) {
+  left: 40%;
+  background-color: #ffeaa7;
+  animation-delay: 0.1s;
+  animation-duration: 2s;
+}
+
+.cinta:nth-child(5) {
+  left: 50%;
+  background-color: #fd79a8;
+  animation-delay: 0.2s;
+  animation-duration: 2.6s;
+}
+
+.cinta:nth-child(6) {
+  left: 60%;
+  background-color: #a29bfe;
+  animation-delay: 0.4s;
+  animation-duration: 2.1s;
+}
+
+.cinta:nth-child(7) {
+  left: 70%;
+  background-color: #fab1a0;
+  animation-delay: 0.6s;
+  animation-duration: 2.3s;
+}
+
+.cinta:nth-child(8) {
+  left: 80%;
+  background-color: #81ecec;
+  animation-delay: 0.3s;
+  animation-duration: 2.7s;
+}
+
+
+.pantalla-reposo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #2c2c2c, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.contenido-reposo {
+  background: #1e1e1e;
+  padding: 40px 30px;
+  border-radius: 25px;
+  max-width: 90%;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.titulo-descanso {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.nombre-ejercicio {
+  font-size: 22px;
+  font-weight: bold;
+  color: #bb1e1e;
+}
+
+.imagen-ejercicio.chica {
+  max-width: 120px;
+  margin: 20px auto;
+  display: block;
+}
+
+.pantalla-descanso {
+  margin-top: 15px;
+}
+
+.descanso-tiempo {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 20px 0;
+  color: #ffffff;
+}
+
+.botones-reposo {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  
+}

@@ -1,0 +1,136 @@
+<ion-content class="fondo-negro">
+
+  <!-- Imagen de encabezado -->
+  <div class="encabezado">
+    <img [src]="imagenEncabezado" class="imagen-header" alt="Rutina">
+    <div class="texto-encima">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <ion-icon name="arrow-back-outline" (click)="volver()" style="font-size: 30px; color: white; cursor: pointer; margin-left: -30px;"></ion-icon>
+        <h2 style="margin: 0;">Rutina de {{ nombreGrupo }}</h2>
+      </div>
+      <p class="nivel">Nivel · Intermedio</p>
+      <p>Músculos trabajados: <br> <strong>{{ nombreGrupo }}</strong></p>
+      <p>🕒 Duración : <strong>{{ duracionTotal }} min</strong></p>
+      <p><strong>{{ ejercicios.length }} ejercicios</strong></p>
+    </div>
+  </div>
+  <!--  Mensaje si la rutina está completada -->
+    <div *ngIf="mostrarMensajeDescanso()" class="mensaje-descanso">
+      <p>💪 Has completado esta rutina.<br> 
+        ¡Deja descansar el músculo antes de volver a entrenarlo!
+      </p>
+    </div>
+
+  <div *ngIf="!rutinaIniciada" class="boton-inicio-wrapper">
+  <!-- Si NO se ha completado la rutina -->
+  <ion-button 
+    class="boton-rutina" 
+    expand="full" 
+    color="danger" 
+    (click)="iniciarRutina()" 
+    *ngIf="!rutinaCompletada">
+    <ion-icon slot="start" name="flame-outline" style="color: white;"></ion-icon>
+    COMENZAR RUTINA
+  </ion-button>
+
+  <!-- Si la rutina ya fue completada -->
+  <ion-button 
+    class="boton-rutina" 
+    expand="full" 
+    color="success" 
+    disabled 
+    *ngIf="rutinaCompletada">
+    <ion-icon slot="start" name="alert-circle-outline" style="color: white;"></ion-icon>
+    Rutina completada - Descansa el músculo
+  </ion-button>
+</div>
+
+
+  <!-- Ejercicios visibles solo si ya inició rutina -->
+  <div *ngIf="rutinaIniciada">
+
+    <!-- Tarjetas de ejercicios -->
+    <div class="semana-card">
+      <div class="ejercicio" *ngFor="let ejercicio of ejercicios" (click)="abrirModal(
+        ejercicio.nombre,
+        ejercicio.series || '---',
+        ejercicio.duracion,
+        'assets/imgs/mas.png',
+        ejercicio.descripcion,
+        ejercicio.nivel,
+        ejercicio.errores_comunes || [],
+        ejercicio.instrucciones || []
+      )">
+        <p class="texto-ejercicio">
+          <strong>{{ ejercicio.nombre }}</strong><br>
+          Series: {{ ejercicio.series || '---' }}<br>
+          Tiempo estimado: {{ ejercicio.duracion }} 
+        </p>
+        <img src="assets/icon/mas.png" class="icono-ejercicio" />
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" *ngIf="ejercicioSeleccionado" (click)="cerrarModal()">
+      <div class="modal-box" (click)="$event.stopPropagation()">
+        <button class="close-button" (click)="cerrarModal()">✖</button>
+
+        <div class="cinta-titulo">
+          <h2 class="nombre-ejercicio">{{ ejercicioSeleccionado.nombre }}</h2>
+        </div>
+
+        <img src="assets/icon/chek.png" alt="icono" class="imagen-modal" />
+
+        <div class="info-resumen">
+          <div class="detalle"><strong>Tiempo:</strong> {{ ejercicioSeleccionado.duracion }}</div>
+          <div class="detalle"><strong>Series:</strong> {{ ejercicioSeleccionado.series }}</div>
+        </div>
+
+        <div class="info-nivel">
+          <p><strong>Nivel:</strong></p>
+          <div class="nivel-selector">
+            <label *ngFor="let nivel of ['Fácil', 'Intermedio', 'Difícil']"
+                   [class.seleccionado]="nivel === ejercicioSeleccionado.nivel">
+              {{ nivel }}
+            </label>
+          </div>
+        </div>
+
+        <!-- Descripción general -->
+        <div class="bloque">
+          <h4>Descripción:</h4>
+          <p class="descripcion">{{ ejercicioSeleccionado.descripcion }}</p>
+        </div>
+
+        <!-- Instrucciones -->
+        <div class="bloque instrucciones" *ngIf="ejercicioSeleccionado.instrucciones?.length > 0">
+          <h4>Instrucciones:</h4>
+          <ol class="lista-instrucciones">
+            <li *ngFor="let paso of ejercicioSeleccionado.instrucciones">{{ paso }}</li>
+          </ol>
+        </div>
+        <!-- Errores comunes -->
+        <div class="bloque errores" *ngIf="ejercicioSeleccionado.errores.length > 0">
+          <h4>Errores comunes:</h4>
+          <ul class="lista-errores">
+            <li *ngFor="let error of ejercicioSeleccionado.errores">
+               {{ error }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón final -->
+    <ion-button class="boton-rutina" expand="full" color="success" (click)="marcarComoCompletada()" *ngIf="!rutinaCompletada">
+      <ion-icon slot="start" name="checkmark-circle-outline" style="color: white;"></ion-icon>
+      Marcar como Completada
+    </ion-button>
+
+    <ion-button class="boton-rutina" expand="full" color="medium" disabled *ngIf="rutinaCompletada">
+      <ion-icon slot="start" name="checkmark-done" style="color: white;"></ion-icon>
+      Rutina ya completada hoy
+    </ion-button>
+  </div>
+
+</ion-content>

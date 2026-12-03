@@ -1,0 +1,66 @@
+.plan-content {
+  --background: #000;
+  background-color: #000;
+  color: #fff;
+  padding: 20px;
+
+  h2 {
+    font-size: 26px;
+    margin-top: 40px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-align: center;
+    color: #fff;
+  }
+
+  p {
+    color: #ccc;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-item {
+    --background: #fff;
+    --color: #000;
+    --border-radius: 25px;
+    --padding-start: 16px;
+    --padding-end: 16px;
+    border-radius: 25px;
+    background: #fff;
+    height: 50px;
+    font-size: 16px;
+  }
+
+  ion-button {
+    margin-top: 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    height: 50px;
+    font-size: 16px;
+    text-transform: none;
+  }
+
+  .back-icon {
+    color: white;
+    font-size: 26px;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    cursor: pointer;
+  }
+}
+
+ion-select.form-item {
+  --background: #fff !important;
+  --color: #000 !important;
+  background: #fff !important;
+  border-radius: 25px !important;
+}

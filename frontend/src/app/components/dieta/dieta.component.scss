@@ -1,0 +1,52 @@
+ion-content.dieta-content {
+  --background: #000; // Establece el fondo negro correctamente
+  color: #fff;
+
+  h2 {
+    font-size: 22px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: white
+  }
+
+  p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+
+  .diet-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  ion-card {
+    background-color: #1c1c1c;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+
+    &.selected {
+      border: 2px solid #e20000;
+      background-color: #2a2a2a;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #aaa;
+    }
+  }
+
+  ion-button {
+    border-radius: 20px;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,24 @@
+<ion-content class="ion-padding dieta-content">
+  <ion-button fill="clear" color="light" (click)="goBack()">
+    <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+  </ion-button>
+
+  <h2>Elije tu plan de alimentación</h2>
+  <p>Selecciona el tipo de dieta que mejor se adapta a tu estilo de vida</p>
+
+  <div class="diet-options">
+    <ion-card
+      *ngFor="let opcion of opcionesDieta"
+      [class.selected]="dietaSeleccionada === opcion.tipo"
+      (click)="seleccionarDieta(opcion.tipo)">
+      <ion-card-content>
+        <h3>{{ opcion.titulo }}</h3>
+        <p>{{ opcion.descripcion }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-button expand="block" color="danger" (click)="continuar()" [disabled]="!dietaSeleccionada">
+    Continuar
+  </ion-button>
+</ion-content>

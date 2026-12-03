@@ -1,0 +1,75 @@
+<ion-content class="ion-padding datos-content" fullscreen="true">
+  <ng-container *ngIf="mostrarFormulario; else cargando">
+    <div class="header">
+      <ion-icon
+        name="arrow-back-outline"
+        class="back-icon"
+        (click)="volver()"
+      ></ion-icon>
+    </div>
+
+    <h2>Información personal</h2>
+    <p>Esta información nos ayudará a generar la mejor rutina para ti</p>
+
+    <form *ngIf="formulario" [formGroup]="formulario" (ngSubmit)="continuar()" class="formulario">
+      <ion-input 
+        type="number" 
+        formControlName="edad" 
+        placeholder="Ingresa tu edad" 
+        class="form-item"
+        fill="solid">
+      </ion-input>
+
+      <ion-select 
+        formControlName="genero" 
+        placeholder="Género" 
+        class="form-item"
+        fill="solid"
+        interface="popover">
+        <ion-select-option value="hombre">Hombre</ion-select-option>
+        <ion-select-option value="mujer">Mujer</ion-select-option>
+        <ion-select-option value="otro">Otro</ion-select-option>
+      </ion-select>
+
+      <ion-input 
+        type="number" 
+        formControlName="peso" 
+        placeholder="Peso (Kg)" 
+        class="form-item"
+        fill="solid">
+      </ion-input>
+
+      <ion-input 
+        type="number" 
+        formControlName="estatura" 
+        placeholder="Estatura (Cm)" 
+        class="form-item"
+        fill="solid">
+      </ion-input>
+
+      <ion-select 
+        formControlName="objetivo" 
+        placeholder="¿Cuál es tu objetivo?" 
+        class="form-item"
+        fill="solid"
+        interface="popover">
+        <ion-select-option value="perder_peso">Perder peso</ion-select-option>
+        <ion-select-option value="ganar_masa">Ganar masa muscular</ion-select-option>
+        <ion-select-option value="mantener">Mantener condición</ion-select-option>
+      </ion-select>
+
+      <ion-button 
+        expand="block" 
+        type="submit" 
+        [disabled]="formulario.invalid" 
+        color="danger">
+        Continuar
+      </ion-button>
+    </form>
+  </ng-container>
+
+  <ng-template #cargando>
+    <ion-spinner name="crescent" class="spinner"></ion-spinner>
+    <p class="texto-cargando">Cargando datos...</p>
+  </ng-template>
+</ion-content>

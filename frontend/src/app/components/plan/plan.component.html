@@ -1,0 +1,75 @@
+<ion-content class="ion-padding plan-content" fullscreen="true">
+  <div class="header">
+    <ion-icon
+      name="arrow-back-outline"
+      class="back-icon"
+      (click)="volver()"
+    ></ion-icon>
+  </div>
+
+  <h2>Preferencias de plan</h2>
+  <p>Personaliza tu experiencia de entrenamiento y plan de comidas</p>
+
+  <form *ngIf="formulario" [formGroup]="formulario" (ngSubmit)="generarRutina()" class="formulario">
+
+    <ion-select 
+      formControlName="cuantasVeces" 
+      placeholder="¿Cuántas veces entrenas a la semana?" 
+      class="form-item"
+      fill="solid"
+      interface="popover">
+      <ion-select-option value="1-2">1-2 veces por semana</ion-select-option>
+      <ion-select-option value="3-4">3-4 veces por semana</ion-select-option>
+      <ion-select-option value="5-6">5-6 veces por semana</ion-select-option>
+      <ion-select-option value="todos">Todos los días</ion-select-option>
+    </ion-select>
+
+    <ion-select 
+      formControlName="cuantoTiempo" 
+      placeholder="¿Cuánto tiempo entrenas?" 
+      class="form-item"
+      fill="solid"
+      interface="popover">
+      <ion-select-option value="30">30 minutos</ion-select-option>
+      <ion-select-option value="45">45 minutos</ion-select-option>
+      <ion-select-option value="60">1 hora</ion-select-option>
+      <ion-select-option value="90">1.5 horas</ion-select-option>
+      <ion-select-option value="120">2 horas o más</ion-select-option>
+    </ion-select>
+
+    <ion-select 
+      formControlName="tipoEjercicio" 
+      placeholder="Tipos de ejercicio" 
+      class="form-item"
+      fill="solid"
+      interface="popover">
+      <ion-select-option value="1">Solo cardio</ion-select-option>
+      <ion-select-option value="2">Solo pesas</ion-select-option>
+      <ion-select-option value="3">Cardio y pesas</ion-select-option>
+      <ion-select-option value="4">Entrenamiento funcional</ion-select-option>
+    </ion-select>
+
+    <ion-select 
+      formControlName="casoSi" 
+      placeholder="¿Tienes alguna alergia?" 
+      class="form-item"
+      fill="solid"
+      interface="popover">
+      <ion-select-option value="ninguna">Ninguna alergia</ion-select-option>
+      <ion-select-option value="lactosa">Intolerancia a la lactosa</ion-select-option>
+      <ion-select-option value="gluten">Intolerancia al gluten</ion-select-option>
+      <ion-select-option value="frutos_secos">Alergia a frutos secos</ion-select-option>
+      <ion-select-option value="mariscos">Alergia a mariscos</ion-select-option>
+      <ion-select-option value="otras">Otras alergias</ion-select-option>
+    </ion-select>
+
+    <ion-button 
+      expand="block" 
+      type="submit" 
+      [disabled]="formulario.invalid" 
+      color="danger">
+      Generar Rutina
+    </ion-button>
+
+  </form>
+</ion-content>

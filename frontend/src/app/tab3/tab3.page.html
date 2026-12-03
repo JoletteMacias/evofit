@@ -1,0 +1,40 @@
+<ion-header translucent>
+  <ion-toolbar color="dark">
+    <ion-title>
+      Plan Alimenticio 🍽
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [fullscreen]="true">
+  <div class="description">
+    <p>
+      Selecciona una semana para seguir tu plan de comidas. Marca cada día cuando completes tus recetas y lleva el control de tu progreso mensual.
+    </p>
+  </div>
+
+  <div class="semanas-wrapper">
+  <div class="semanas-container">
+    <ion-card class="semana-card" (click)="irAComidas(1)">
+      <img src="assets/imgs/semana1.jpg" alt="Semana 1" />
+      <div class="overlay-text">Semana 1</div>
+    </ion-card>
+
+    <ion-card class="semana-card" (click)="irAComidas(2)">
+      <img src="assets/imgs/semana2.jpg" alt="Semana 2" />
+      <div class="overlay-text">Semana 2</div>
+    </ion-card>
+
+    <ion-card class="semana-card" (click)="irAComidas(3)">
+      <img src="assets/imgs/semana3.jpg" alt="Semana 3" />
+      <div class="overlay-text">Semana 3</div>
+    </ion-card>
+
+    <ion-card class="semana-card" (click)="irAComidas(4)">
+      <img src="assets/imgs/semana4.jpg" alt="Semana 4" />
+      <div class="overlay-text">Semana 4</div>
+    </ion-card>
+  </div>
+</div>
+
+</ion-content>

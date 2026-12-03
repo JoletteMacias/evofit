@@ -1,0 +1,140 @@
+<ion-header>
+  <ion-toolbar color="dark">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <div style="text-align: center;">
+        Semana 1 - {{ dias[diaSeleccionado] || 'Día desconocido' }}<br />
+        <small>Progreso</small>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="fondo">
+  <div class="days-container">
+    <ion-button
+      *ngFor="let d of dias; let i = index"
+      shape="round"
+      size="small"
+      [color]="getColorDia(i)"
+      (click)="cambiarDia(i)"
+    >
+      {{ d || 'Día ' + (i + 1) }}
+    </ion-button>
+  </div>
+
+  <ion-button expand="block" class="meal-button desayuno" fill="solid" (click)="abrirModal('desayuno')">
+    Desayuno
+    <ion-icon
+      [name]="comidas?.desayuno?.check ? 'checkmark-circle-outline' : 'ellipse-outline'"
+      slot="end"
+    ></ion-icon>
+  </ion-button>
+
+  <ion-button expand="block" class="meal-button comida" fill="solid" (click)="abrirModal('comida')">
+    Comida
+    <ion-icon
+      [name]="comidas?.comida?.check ? 'checkmark-circle-outline' : 'ellipse-outline'"
+      slot="end"
+    ></ion-icon>
+  </ion-button>
+
+  <ion-button expand="block" class="meal-button cena" fill="solid" (click)="abrirModal('cena')">
+    Cena
+    <ion-icon
+      [name]="comidas?.cena?.check ? 'checkmark-circle-outline' : 'ellipse-outline'"
+      slot="end"
+    ></ion-icon>
+  </ion-button>
+
+  <!-- Modal de detalles -->
+  <ion-modal [isOpen]="modalAbierto" (didDismiss)="cerrarModal()" class="custom-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar color="dark" style="height: 70px;">
+          <ion-label style="font-size: 18px; font-weight: bold; margin: 12px 16px; color: white; text-align: center; margin-left: 60px;">
+            {{ comidaModal?.titulo || 'Sin título' }}
+          </ion-label>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" (click)="cerrarModal()">
+              <ion-icon name="close-outline" slot="icon-only"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div class="modal-content">
+          <img
+            [src]="comidaModal?.icon || 'assets/img/placeholder.png'"
+            alt="Icono de comida"
+            class="modal-icon"
+            *ngIf="comidaModal?.icon"
+          />
+
+          <div class="info-item">
+            <label class="info-title">Kcal:</label>
+            <p class="info-value">{{ comidaModal?.kcal || 0 }} kcal</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-title">Ingredientes:</label>
+            <ul class="info-value">
+              <li *ngFor="let ing of comidaModal?.ingredientes || []">{{ ing }}</li>
+              <li *ngIf="!(comidaModal?.ingredientes?.length)">No hay ingredientes</li>
+            </ul>
+          </div>
+
+          <div class="info-item">
+            <label class="info-title">Preparación:</label>
+            <ol class="info-value">
+              <li *ngFor="let paso of comidaModal?.instrucciones || []">{{ paso }}</li>
+              <li *ngIf="!(comidaModal?.instrucciones?.length)">No hay instrucciones</li>
+            </ol>
+          </div>
+
+          <div class="info-item" *ngIf="comidaModal?.porciones?.length">
+            <label class="info-title">Porciones:</label>
+            <ul class="info-value">
+              <li *ngFor="let porcion of comidaModal?.porciones">{{ porcion }}</li>
+            </ul>
+          </div>
+
+          <div class="info-item">
+            <label class="info-title">Estado:</label>
+            <ion-text [color]="comidaModal?.check ? 'success' : 'medium'">
+              <p class="info-value">
+                {{ comidaModal?.check ? 'Completado' : 'Pendiente' }}
+              </p>
+            </ion-text>
+          </div>
+
+          <ion-button
+            *ngIf="!comidaModal?.check"
+            expand="block"
+            size="large"
+            shape="square"
+            class="boton-accion"
+            color="success"
+            (click)="confirmarEstado()"
+          >
+            Realizado
+          </ion-button>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <!-- Botón de completar día -->
+  <ion-button
+    expand="block"
+    [color]="botonCompletadoActivo ? 'danger' : 'medium'"
+    class="completed-btn"
+    (click)="botonCompletadoActivo && completarDia()"
+    [disabled]="!botonCompletadoActivo"
+  >
+    Completado
+  </ion-button>
+</ion-content>

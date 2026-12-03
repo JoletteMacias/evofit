@@ -1,0 +1,68 @@
+<div class="pantalla-inicio">
+  <div class="saludo">
+    <p>¡Hola, {{nombreUsuario}}! 
+      <br>¿Listo para entrenar hoy?</p>
+    <ion-icon name="person-circle-outline" class="icono-perfil"></ion-icon>
+  </div>
+
+  <div class="resumen-dia">
+    <h3>Resumen del día</h3>
+    <div class="cartas-resumen">
+
+      <!-- Rutina de hoy -->
+      <div class="carta">
+        <ion-icon name="barbell-outline"></ion-icon>
+        <div class="info">
+          <p class="titulo">Rutina de hoy</p>
+          <p class="d">Full Body Express</p>
+          <p class="detalle">Tiempo : <strong>{{ duracionEntreno || '---' }} min</strong></p>
+          <p class="detalle">Nivel : <strong>{{ nivelActual || '---' }}</strong></p>
+          <button class="boton-ver" (click)="verRutina()">Ver rutina</button>
+        </div>
+      </div>
+
+      <!-- Plan alimenticio -->
+      <div class="carta">
+        <ion-icon name="restaurant-outline"></ion-icon>
+        <div class="info">
+          <p class="titulo">Plan alimenticio</p>
+          <p class="d">Desayuno, comida y cena</p>
+          <p class="detalle">Calorías :<br><strong>1,800 kcal</strong></p>
+          <button class="boton-ver" (click)="verComidas()">Ver plan</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Notificaciones -->
+  <div class="notificaciones">
+    <div *ngIf="notificaciones.length === 0" class="no-notis">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <p>No tienes notificaciones por el momento</p>
+    </div>
+
+    <div class="noti" *ngFor="let noti of notificaciones; let i = index">
+      <ion-icon [name]="noti.icono"></ion-icon>
+      <div class="texto">
+        <strong>{{ noti.titulo }}</strong>
+        <p>{{ noti.mensaje }}</p>
+      </div>
+      <ion-icon name="close-outline" class="cerrar-noti" (click)="eliminarNotificacion(i)"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Progreso semanal -->
+  <div class="progreso-titulo">
+    <h3>Progreso semanal</h3>
+  </div>
+
+  <div class="progreso-semanal">
+    <div class="dia" *ngFor="let dia of ['D','L','M','M','J','V','S']; let i = index">
+      <div class="icono-dia" [ngClass]="getIconoDia(i)">
+        <ion-icon name="fitness-outline"></ion-icon>
+      </div>
+      <span class="letra-dia">{{ dia }}</span>
+    </div>
+  </div>
+</div>

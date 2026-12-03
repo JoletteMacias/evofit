@@ -1,0 +1,102 @@
+ion-title {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+ion-toolbar {
+    height: 80px;
+}
+
+
+.fondo-negro {
+   --background: transparent; /* para que no tape la imagen */
+  color: white;
+  padding: 1rem;
+
+  background-image: url('/assets/imgs/ejer.png'); /* <-- cambia la ruta si es diferente */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texto-descriptivo {
+  color: white;
+  text-align: justify;
+  font-size: 16px;
+  padding: 30px;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Grid muscular adaptable desde móviles con 2 columnas */
+.grid-musculos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas incluso en móviles */
+  gap: 1rem;
+  padding: 0 1rem;
+}
+
+/* 3 columnas para tablets o pantallas más anchas */
+@media screen and (min-width: 600px) {
+  .grid-musculos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+.musculo-card {
+  background-color: #1e1e1e;
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+  transition: transform 0.2s;
+  opacity: 0.95;
+  margin-top: -20px;
+ margin-bottom:18px;
+}
+
+.musculo-icono {
+  width: 100px;
+  height: 145px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.musculo-icono img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+.musculo-card:hover {
+  transform: scale(1.02);
+}
+
+.nombre-musculo {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  color: white;
+  font-weight: bold;
+}
+.fondo-negro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+ 
+  z-index: 0;
+}
+
+ion-content {
+  position: relative;
+  z-index: 1;
+}
+

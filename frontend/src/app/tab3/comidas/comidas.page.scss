@@ -1,0 +1,154 @@
+ion-title{
+    margin-top: 20px;
+    margin-bottom: 30px;
+    margin-left: -45px;
+}
+ion-content.fondo {
+  --background: transparent; /* Necesario para que el fondo personalizado funcione */
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)),
+              url('/assets/imgs/c.jpg'); /* ruta relativa */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+}
+.days-container {
+  display: flex;
+  justify-content: space-around;
+  margin: 12px 0;
+}
+
+.meal-button {
+  --border-radius: 12px;
+  height: 150px;
+  padding: 12px;
+  margin-bottom: 16px;
+  text-align: center;
+  width: 370px;
+  margin-left: 20px;
+ 
+
+  .meal-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+
+    img {
+      width: 50px;
+      height: 50px;
+    }
+
+    .check-icon {
+      font-size: 24px;
+      margin-left: 12px;
+    }
+
+    .meal-text {
+      flex-grow: 1;
+
+      h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      p {
+        margin: 2px 0;
+        font-size: 0.9rem;
+      }
+    }
+  }
+}
+
+.meal-button.desayuno {
+  --background: #31c253;
+  --color: black;
+  margin-top: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: capitalize;
+  font-family: Arial, Helvetica, sans-serif
+}
+
+.meal-button.comida {
+  --background: #f3c738;
+  --color: black;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: capitalize;
+  font-family: Arial, Helvetica, sans-serif
+}
+
+.meal-button.cena {
+  --background: #c02bac;
+  --color: black;
+  margin-bottom: 90px;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: capitalize;
+  font-family: Arial, Helvetica, sans-serif
+}
+
+.completed-btn {
+  margin: 16px;
+  font-size: 16px;
+  text-transform: capitalize;
+}
+
+::ng-deep ion-modal.custom-modal {
+  width: 90%;
+  height: 70%;
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  margin-left: 20px;
+  margin-top: 100px;
+}
+
+::ng-deep .modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  
+}
+
+::ng-deep .modal-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 10px;
+}
+
+::ng-deep .info-item {
+  text-align: center;
+}
+
+::ng-deep .info-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  display: block;
+}
+
+::ng-deep .info-value {
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+
+::ng-deep .boton-accion {
+  font-size: 16px;
+  padding: 16px;
+  text-transform: capitalize;
+}
+
+.modal-title{
+  margin-left: 5px;
+  font-size: 18px;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  display: block;
+
+}
+
+.modal-icon{
+  width: 280px;
+  height: 200px;
+}
