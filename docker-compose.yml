@@ -1,0 +1,40 @@
+﻿services:
+  db-test:
+    image: mysql:8.0
+    container_name: evofit-db-test
+    environment:
+      MYSQL_ROOT_PASSWORD: evofit_test_local
+      MYSQL_DATABASE: evofit_test
+    ports:
+      - "3307:3306"
+    volumes:
+      - evofit_test_data:/var/lib/mysql
+      - ./database/evofit.sql:/docker-entrypoint-initdb.d/01-evofit.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pevofit_test_local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend-test:
+    build:
+      context: ./backend
+    container_name: evofit-backend-test
+    environment:
+      PORT: 3000
+      DB_HOST: db-test
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASS: evofit_test_local
+      DB_NAME: evofit_test
+      PUBLIC_URL: http://localhost:3000
+      FRONTEND_URL: http://localhost:8100
+    ports:
+      - "3001:3000"
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+volumes:
+  evofit_test_data:
+
