@@ -53,3 +53,32 @@ jobs:
 
       - name: Verificar sintaxis del servidor
         run: node --check app.js
+  qa:
+    name: Desplegar y probar EvoFit en QA
+    runs-on: ubuntu-latest
+    needs: [frontend, backend]
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Desplegar entorno de pruebas
+        run: docker compose up -d --build
+
+      - name: Verificar API desplegada
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:3001/api -o response.json; then
+              cat response.json
+              grep -q '"ok":true' response.json
+              exit $?
+            fi
+            sleep 2
+          done
+
+          docker compose logs
+          exit 1
+
+      - name: Limpiar entorno de pruebas
+        if: always()
+        run: docker compose down -v --remove-orphans
